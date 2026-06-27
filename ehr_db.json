@@ -1,0 +1,144 @@
+{
+  "patients": [
+    {
+      "name": "John Doe",
+      "age": 45,
+      "gender": "Male",
+      "history": "Chronic Asthma (diagnosed 2018), Essential Hypertension (diagnosed 2021).",
+      "medications": [
+        {
+          "name": "Albuterol inhaler",
+          "dosage": "90mcg, 2 puffs every 4-6 hours as needed"
+        },
+        {
+          "name": "Lisinopril",
+          "dosage": "10mg daily"
+        }
+      ],
+      "allergies": [
+        "Penicillin",
+        "Sulfa drugs"
+      ]
+    },
+    {
+      "name": "Jane Smith",
+      "age": 32,
+      "gender": "Female",
+      "history": "Type 2 Diabetes Mellitus (diagnosed 2023), Mild Seasonal Allergies.",
+      "medications": [
+        {
+          "name": "Metformin",
+          "dosage": "500mg twice daily with meals"
+        }
+      ],
+      "allergies": [
+        "Aspirin"
+      ]
+    }
+  ],
+  "saved_notes": [
+    {
+      "patient_name": "John Doe",
+      "soap_note": {
+        "chief_complaint": "Severe lower back pain for 3 days",
+        "subjective": "History of lumbar strain.",
+        "objective": "BP 130/85, heart rate 72. Lungs clear on examination.",
+        "assessment": "Lumbar Radiculopathy",
+        "plan": "Prescribe Ibuprofen 800mg every 8 hours for pain. Order lumbar spine X-ray. Follow up in 2 weeks."
+      },
+      "icd10_codes": {
+        "code": "M54.16",
+        "diagnosis": "Lumbar Radiculopathy"
+      },
+      "date": "2026-06-22"
+    },
+    {
+      "patient_name": "John Doe",
+      "soap_note": {
+        "assessment": "Lumbar Radiculopathy",
+        "chief_complaint": "severe lower back pain for 3 days",
+        "objective": "BP was 130/85, heart rate 72. Lungs are clear on examination.",
+        "patient_name": "John Doe",
+        "plan": "Prescribing Ibuprofen 800mg every 8 hours for pain. Ordered a lumbar spine X-ray. Patient should follow up in 2 weeks.",
+        "subjective": "He has a history of lumbar strain."
+      },
+      "icd10_codes": {
+        "code": "M54.16",
+        "diagnosis": "Lumbar Radiculopathy"
+      },
+      "date": "2026-06-22"
+    },
+    {
+      "patient_name": "John Doe",
+      "soap_note": {
+        "chief_complaint": "severe lower back pain for 3 days",
+        "subjective": "He has a history of lumbar strain.",
+        "objective": "BP was 130/85, heart rate 72. Lungs are clear on examination.",
+        "assessment": "Lumbar Radiculopathy",
+        "plan": "Prescribing Ibuprofen 800mg every 8 hours for pain. Ordered a lumbar spine X-ray. Patient should follow up in 2 weeks."
+      },
+      "icd10_codes": [
+        {
+          "diagnosis": "Lumbar Radiculopathy",
+          "code": "M54.16"
+        }
+      ],
+      "date": "2026-06-16"
+    },
+    {
+      "patient_name": "Test Patient",
+      "soap_note": {
+        "chief_complaint": "Cough",
+        "subjective": "Coughing for 3 days",
+        "objective": "Clear lungs",
+        "assessment": "Bronchitis",
+        "plan": "Rest"
+      },
+      "icd10_codes": [
+        {
+          "diagnosis": "Bronchitis",
+          "code": "J20.9"
+        }
+      ],
+      "date": "2026-06-24"
+    },
+    {
+      "patient_name": "Pepper Potts",
+      "soap_note": {
+        "chief_complaint": "Follow-up of moderate persistent asthma and essential hypertension.",
+        "subjective": "Patient reports using Albuterol rescue inhaler about 3 times a week, mostly in the evenings. No known drug allergies.",
+        "objective": "BP 135/88, heart rate 78. Lungs with mild expiratory wheezing bilaterally.",
+        "assessment": "Asthma and Essential Hypertension.",
+        "plan": "Prescribe Flovent HFA 110 mcg, 2 puffs twice daily. Continue Lisinopril 10mg daily for BP. Schedule follow-up in 4 weeks."
+      },
+      "icd10_codes": [
+        {
+          "diagnosis": "Asthma",
+          "code": "J45.909"
+        },
+        {
+          "diagnosis": "Essential Hypertension",
+          "code": "I10"
+        }
+      ],
+      "date": "2026-06-24"
+    },
+    {
+      "patient_name": "Billy Miller",
+      "soap_note": {
+        "chief_complaint": "sore throat, fever, and difficulty swallowing for 2 days",
+        "subjective": "Mother states he has had a fever up to 101.5 F at home. No allergies reported.",
+        "objective": "On exam, tonsils are erythematous with white patches, temperature is 100.8 F. Rapid strep test was positive.",
+        "assessment": "Strep Throat",
+        "plan": "Prescribing Amoxicillin oral suspension 400mg/5mL, take 5mL twice daily for 10 days. Return to clinic if fever persists beyond 48 hours."
+      },
+      "icd10_codes": [
+        {
+          "diagnosis": "Strep Throat",
+          "code": "J02.0"
+        }
+      ],
+      "date": "2026-06-24"
+    }
+  ]
+}

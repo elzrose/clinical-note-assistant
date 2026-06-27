@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NURA Scribe - An autonomous Agentic AI Clinical Scribe that converts doctor-patient transcripts into structured SOAP notes using LangGraph and Gemini.">
+    <title>NURA Scribe - Agentic Clinical Note Assistant</title>
+    <!-- Google Fonts: Outfit & Fira Code for logs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-container">
+            <svg class="heartbeat-icon" viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M4 16h6l3-8 4 16 3-10 2 2h6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h1 id="app-title">NURA <span class="accent-text">Scribe</span></h1>
+        </div>
+        <div class="header-tagline">Agentic Clinical Note Assistant</div>
+        <div class="header-status">
+            <span class="status-indicator online" id="server-status">Connected</span>
+        </div>
+    </header>
+
+    <main class="app-workspace">
+        <!-- Sidebar for saved patient files -->
+        <aside class="ehr-sidebar">
+            <div class="sidebar-header">
+                <h2>EHR Saved Files</h2>
+            </div>
+            <div class="sidebar-list" id="saved-notes-list">
+                <!-- Dynamically populated -->
+                <div class="empty-state">No saved notes in EHR database.</div>
+            </div>
+        </aside>
+
+        <!-- Main interactive dashboard -->
+        <div class="dashboard-grid">
+            <!-- Left Panel: Input & Agent Logs -->
+            <section class="panel input-panel">
+                <div class="panel-header">
+                    <h2>1. Clinical Notes & Patient Info</h2>
+                    <button class="btn btn-secondary btn-sm" id="btn-load-mock" type="button">Load Demo Notes</button>
+                </div>
+                <div class="panel-body">
+                    <form id="scribe-form" onsubmit="return false;">
+                        <div class="form-group">
+                            <label for="patient-name">Patient Name</label>
+                            <input type="text" id="patient-name" placeholder="e.g., John Doe" required value="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="transcript-input">Doctor's Unstructured Notes</label>
+                            <textarea id="transcript-input" rows="8" placeholder="Paste the doctor's unstructured notes here..." required></textarea>
+                            <span class="input-tip">Or click 'Load Demo Notes' to insert a mock doctor note paragraph.</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" id="btn-run-agent" type="submit">
+                            <span class="btn-text">Run Agent Scribe</span>
+                            <span class="pulse-ring"></span>
+                        </button>
+                    </form>
+
+                    <!-- Realtime Agent Console -->
+                    <div class="agent-console-container">
+                        <h3>Agent Execution Console</h3>
+                        <div class="console-body" id="console-logs">
+                            <div class="console-line system-line">[SYSTEM] Scribe workspace initialized. Ready for input.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: SOAP Editor & Audits -->
+            <section class="panel output-panel">
+                <div class="panel-header">
+                    <h2>2. Structured SOAP Note & Quality Audit</h2>
+                </div>
+                <div class="panel-body">
+                    <!-- Note Editor Tabs -->
+                    <div class="soap-editor-container">
+                        <div class="soap-sections">
+                            <div class="soap-section-box">
+                               <label for="soap-chief-complaint">Chief Complaint (CC)</label>
+                               <textarea id="soap-chief-complaint" rows="2" placeholder="Primary reason/symptoms patient came in for..." class="soap-textarea"></textarea>
+                            </div>
+                            <div class="soap-section-box">
+                                <label for="soap-subjective">Subjective (S)</label>
+                                <textarea id="soap-subjective" rows="4" placeholder="Patient statements, symptoms, and HPI..." class="soap-textarea"></textarea>
+                            </div>
+                            <div class="soap-section-box">
+                                <label for="soap-objective">Objective (O)</label>
+                                <textarea id="soap-objective" rows="4" placeholder="Physical exam findings and clinical measurements..." class="soap-textarea"></textarea>
+                            </div>
+                            <div class="soap-section-box">
+                                <label for="soap-assessment">Assessment (A)</label>
+                                <textarea id="soap-assessment" rows="4" placeholder="Clinical impression, synthesis of findings..." class="soap-textarea"></textarea>
+                            </div>
+                            <div class="soap-section-box">
+                                <label for="soap-plan">Plan (P)</label>
+                                <textarea id="soap-plan" rows="4" placeholder="Treatment plan, prescriptions, and follow-up guidelines..." class="soap-textarea"></textarea>
+                            </div>
+                            <!-- ICD-10 Billing Codes -->
+                            <div class="icd10-coder-container">
+                                <h3>Matched ICD-10 Billing Codes</h3>
+                                <div id="icd10-codes-container">
+                                    <div class="empty-codes">Matched ICD-10 codes will be displayed here.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quality Alerts -->
+                    <div class="quality-auditor-container">
+                        <h3>Quality Check Audits</h3>
+                        <div id="quality-alerts-container">
+                            <div class="empty-alerts">Run agent analysis to generate quality checklist audits.</div>
+                        </div>
+                    </div>
+
+                    <!-- Approval Button -->
+                    <div class="action-footer">
+                        <button class="btn btn-success btn-block" id="btn-save-note" type="button" disabled>
+                            Approve & Save to EHR Database
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal for viewing historical saved note -->
+    <div class="modal-backdrop" id="view-note-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-patient-title">Saved Note - John Doe</h3>
+                <button class="close-modal" id="btn-close-modal" type="button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="soap-view">
+                    <div class="soap-view-section">
+                        <h4>Chief Complaint</h4>
+                        <div class="soap-text" id="modal-cc"></div>
+                    </div>
+                    <div class="soap-view-section">
+                        <h4>Subjective</h4>
+                        <div class="soap-text" id="modal-s"></div>
+                    </div>
+                    <div class="soap-view-section">
+                        <h4>Objective</h4>
+                        <div class="soap-text" id="modal-o"></div>
+                    </div>
+                    <div class="soap-view-section">
+                        <h4>Assessment</h4>
+                        <div class="soap-text" id="modal-a"></div>
+                    </div>
+                    <div class="soap-view-section">
+                        <h4>Plan</h4>
+                        <div class="soap-text" id="modal-p"></div>
+                    </div>
+                    <div class="soap-view-section">
+                        <h4>Matched ICD-10 Billing Codes</h4>
+                        <div id="modal-icd10" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.35rem;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
